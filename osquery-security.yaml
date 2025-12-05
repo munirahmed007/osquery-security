@@ -1,0 +1,55 @@
+osquery:
+  socket_path: /var/osquery/osquery.em
+  binary_path: osqueryi
+  config_path: /etc/osquery/osquery.conf
+  enable_extensions: false
+security:
+  suspicious_ports:
+  - 22
+  - 23
+  - 135
+  - 139
+  - 445
+  - 1433
+  - 3389
+  - 5432
+  - 6379
+  suspicious_processes:
+  - nc
+  - netcat
+  - ncat
+  - socat
+  - wget
+  - curl
+  - python
+  - perl
+  - ruby
+  - php
+  - bash
+  - sh
+  - powershell
+  - cmd
+  - nmap
+  - masscan
+  whitelisted_users:
+  - root
+  - daemon
+  - nobody
+  whitelisted_ips:
+  - 127.0.0.1
+  - ::1
+  max_connections: 100
+  enable_realtime_monitoring: false
+  monitoring_interval: 60
+logging:
+  level: info
+  output: stdout
+  format: text
+  max_size: 100
+  max_backups: 3
+  max_age: 28
+output:
+  format: json
+  output_file: ""
+  pretty_print: true
+  include_raw_data: false
